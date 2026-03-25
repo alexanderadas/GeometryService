@@ -1,6 +1,6 @@
 package com.letscode.alex.shape;
 
-public class Rectangle extends PlainShape {
+public class Rectangle extends PlanarShape {
     public Rectangle(int width, int height) {
         super(width, height);
     }

@@ -1,11 +1,11 @@
 package com.letscode.alex.calculator;
 
-import com.letscode.alex.shape.PlainShape;
+import com.letscode.alex.shape.PlanarShape;
 import com.letscode.alex.shape.Rectangle;
 
-public class RectangleCalculator implements AreaCalculator{
+public class RectangleCalculator implements AreaCalculator {
     @Override
-    public double calculateArea(PlainShape shape)
+    public double calculateArea(PlanarShape shape)
     {
         if (shape instanceof Rectangle rectangle)
         {

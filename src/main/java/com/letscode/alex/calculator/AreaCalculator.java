@@ -1,7 +1,7 @@
 package com.letscode.alex.calculator;
 
-import com.letscode.alex.shape.PlainShape;
+import com.letscode.alex.shape.PlanarShape;
 
 public interface AreaCalculator {
-    double calculateArea(PlainShape shape);
+    double calculateArea(PlanarShape shape);
 }

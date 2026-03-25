@@ -1,27 +1,29 @@
-# 🧮 Area Calculator: From Basics to Production
-*A comprehensive guide to Java development by Let's Code Java*
+## 🚀 Roadmap
 
-## 🚀 Project Roadmap
-
-- [ ] **Step 1: Core Domain & OOP Basics**
-    - Abstract classes vs Interfaces (`Shape`)
-    - Inheritance & Encapsulation
-    - Circle, Rectangle, and the Square dilemma
-- [ ] **Step 2: Clean Code & Strategy Pattern**
-    - Refactoring `if-else` logic
-    - Implementing the **Strategy Pattern** for area calculations
-    - Open/Closed Principle in action
-- [ ] **Step 3: Robust Error Handling**
-    - Custom Exceptions (`InvalidDimensionsException`)
-    - Using `Try-Catch` effectively
-    - Input validation (No negative radius!)
-- [ ] **Step 4: Spring Boot Integration**
-    - Moving from Console to REST API
-    - Creating the `AreaController`
-    - JSON Request/Response mapping
-- [ ] **Step 5: Data Persistence (JPA/Hibernate)**
-    - Saving calculation history to H2/PostgreSQL
-    - Repository pattern
-- [ ] **Step 6: Final Polish & Deployment**
-    - Unit Testing with JUnit 5
-    - Logging with SLF4J
+- [ ] **Step 1: Domain Models & Polymorphism**
+  - Separation of Concerns: Data (Shapes) vs Logic (Services)
+  - Base class `Shape` and inheritance (`Circle`, `Rectangle`)
+  - The "Square-Rectangle" trap (Liskov Substitution Principle)
+  - Implementing the first `AreaService`
+- [ ] **Step 2: Using Design Pattern**
+  - Introduction of `ShapeType` Enum to avoid String-based logic
+  - Using Factory Design Pattern for shape creation from console
+  - Using Strategy Design Pattern for area calculation and decoupling logic inside the Factory
+  - Decoupling the `Main` class from specific shape instantiation logic
+- [ ] **Step 3: Professional Exception Handling From Console**
+  - Console Input validation
+  - Custom Runtime Exceptions
+- [ ] **Step 4: Spring Boot & REST API**
+  - Moving to the Web: From Console to Controller
+  - Introduction to DTOs (Data Transfer Objects)
+  - Mapping JSON to Domain Models
+- [ ] **Step 5: Professional Exception Handling from REST**
+  - using validation annotations from Spring
+  - Custom Runtime Exceptions
+  - Global vs Local error handling approach  - 
+- [ ] **Step 6: Data Persistence (JPA/Hibernate)**
+  - Saving history to H2/PostgreSQL
+  - Repository Pattern & Service Layer
+- [ ] **Step 6: Testing & Final Polish**
+  - Unit testing with JUnit 5 & Mockito
+  - Clean Code review & Final Refactoring
