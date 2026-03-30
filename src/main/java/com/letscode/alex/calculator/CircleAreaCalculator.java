@@ -2,14 +2,19 @@ package com.letscode.alex.calculator;
 
 import com.letscode.alex.shape.Circle;
 import com.letscode.alex.shape.PlanarShape;
+import com.letscode.alex.shape.ShapeType;
 
-public class CircleAreaCalculator implements AreaCalculator {
+public class CircleAreaCalculator extends AreaCalculator {
+    public CircleAreaCalculator() {
+        super(ShapeType.CIRCLE);
+    }
+
     @Override
     public double calculateArea(PlanarShape shape) {
-        if (shape instanceof Circle circle) {
+        if (super.supportsShape(shape) && shape instanceof Circle circle) {
             int radius = circle.getRadius();
             return Math.PI * radius * radius;
         }
-        throw new IllegalArgumentException("Shape of " + shape.getClass().getSimpleName() + " not supported");
+        throw super.shapeNotSupported(shape);
     }
 }

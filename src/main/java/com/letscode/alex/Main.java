@@ -1,12 +1,13 @@
 package com.letscode.alex;
 
+import com.letscode.alex.calculator.AreaCalculator;
 import com.letscode.alex.calculator.CircleAreaCalculator;
 import com.letscode.alex.calculator.RectangleCalculator;
 import com.letscode.alex.calculator.SquareAreaCalculator;
-import com.letscode.alex.shape.Circle;
-import com.letscode.alex.shape.Rectangle;
-import com.letscode.alex.shape.Square;
+import com.letscode.alex.console.ConsoleShapeFactory;
+import com.letscode.alex.shape.PlanarShape;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -15,35 +16,17 @@ public class Main {
         System.out.println("Please choose shape (Circle, Rectangle, Square):");
         Scanner input = new Scanner(System.in);
         String shape = input.nextLine();
-        if (shape.equals("Circle")) {
-            System.out.print("Enter radius:");
-            int radius = input.nextInt();
-            Circle circle = new Circle(radius);
-            CircleAreaCalculator calculator = new CircleAreaCalculator();
-            double area = calculator.calculateArea(circle);
-            System.out.println("Area is " + area);
-            return;
-        }
-        if (shape.equals("Rectangle")) {
-            System.out.print("Enter width:");
-            int width = input.nextInt();
-            System.out.print("Enter height:");
-            int height = input.nextInt();
-            Rectangle rectangle = new Rectangle(width, height);
-            RectangleCalculator calculator = new RectangleCalculator();
-            double area = calculator.calculateArea(rectangle);
-            System.out.println("Area is " + area);
-            return;
-        }
-        if (shape.equals("Square")) {
-            System.out.print("Enter side:");
-            int side = input.nextInt();
-            Square square = new Square(side);
-            SquareAreaCalculator calculator = new SquareAreaCalculator();
-            double area = calculator.calculateArea(square);
-            System.out.println("Area is " + area);
-            return;
-        }
-        System.out.println("Invalid input!");
+        ConsoleShapeFactory factory = new ConsoleShapeFactory(input);
+        PlanarShape planarShape = factory.createShape(shape);
+        List<AreaCalculator> calculators = createCalculators();
+        calculators.stream()
+                   .filter(calculator -> calculator.supportsShape(planarShape))
+                   .map(c -> c.calculateArea(planarShape))
+                    .findFirst()
+                    .ifPresent(System.out::println);
+    }
+
+    private static List<AreaCalculator> createCalculators() {
+        return List.of(new CircleAreaCalculator(), new RectangleCalculator(), new SquareAreaCalculator());
     }
 }
