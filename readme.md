@@ -1,11 +1,11 @@
 ## 🚀 Roadmap
 
-- [ ] **Step 1: Domain Models & Polymorphism**
+- [x] **Step 1: Domain Models & Polymorphism**
   - Separation of Concerns: Data (Shapes) vs Logic (Services)
   - Base class `Shape` and inheritance (`Circle`, `Rectangle`)
   - The "Square-Rectangle" trap (Liskov Substitution Principle)
   - Implementing the first `AreaService`
-- [ ] **Step 2: Using Design Pattern**
+- [x] **Step 2: Using Design Pattern**
   - Introduction of `ShapeType` Enum to avoid String-based logic
   - Using Factory Design Pattern for shape creation from console
   - Using Strategy Design Pattern for area calculation and decoupling logic inside the Factory
@@ -13,6 +13,7 @@
 - [ ] **Step 3: Professional Exception Handling From Console**
   - Console Input validation
   - Custom Runtime Exceptions
+  - Two-stage Builder pattern
 - [ ] **Step 4: Spring Boot & REST API**
   - Moving to the Web: From Console to Controller
   - Introduction to DTOs (Data Transfer Objects)

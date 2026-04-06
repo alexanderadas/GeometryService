@@ -1,7 +1,10 @@
 package com.letscode.alex.shape;
 
+import com.letscode.alex.exception.WrongShapeException;
+
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public enum ShapeType {
     CIRCLE("CIRCLE", "C", "CIRC"),
@@ -16,11 +19,17 @@ public enum ShapeType {
 
     public static ShapeType fromString(String input) {
         if (input == null) {
-            throw new IllegalArgumentException("Shape type cannot be null");
+            throw new WrongShapeException("Shape type cannot be null");
         }
         return Arrays.stream(values())
                 .filter(type -> type.aliases.contains(input.toUpperCase()))
                 .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Unknown shape type: " + input));
+                .orElseThrow(() -> new WrongShapeException(input, getAvailableShapes()));
+    }
+
+    public static List<String> getAvailableShapes() {
+        return Arrays.stream(values())
+                .map(ShapeType::name)
+                .toList();
     }
 }

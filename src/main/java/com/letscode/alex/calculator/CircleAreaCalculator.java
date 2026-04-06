@@ -13,7 +13,7 @@ public class CircleAreaCalculator extends AreaCalculator {
     public double calculateArea(PlanarShape shape) {
         if (super.supportsShape(shape) && shape instanceof Circle circle) {
             int radius = circle.getRadius();
-            return Math.PI * radius * radius;
+            return Math.PI * Math.pow(radius, 2);
         }
         throw super.shapeNotSupported(shape);
     }
