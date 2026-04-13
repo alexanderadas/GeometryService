@@ -1,20 +1,19 @@
-- **Shape Type**
- - Read shape type. One of (Circle, Rectangle, Square)
- - if user input not one of above or shortcuts - print informative message 
-like "**Unsupported shape type. User Circle, Rectangle or Square only**"
+#### Step 4: Annotations Bridge — From Imperative to Declarative
 
+1.**Annotation Fundamentals**
+- Standard JDK Annotations: Internal structure and retention policies.
+- Meta-Annotations: Using `@Retention`, `@Target`, and `@Inherited`.
 
-- **Shape Dimensions**
- - Read shape dimensions:
-   - Circle - radius
-   - Rectangle - width and height
-   - Square - side
-   - if user input invalid print message:
-     - if it is not a number - "Illegal Input. Provide positive integer"
-     - if it is negative integer or zero - "Illegal Input. Provide positive integer"
+2.**Declarative Validation**
+- The Problem: Decoupling validation from imperative Builder checks.
+- Annotation Markers: Defining `@ValidatingShape` and `@PositiveDimension`.
+- Dynamic Messaging: Implementing placeholders like `{Dim}`.
 
-
-
-- **Shape Creation**
- - Make control of shape creation flow in a way, that only shapes with positive integer dimensions can be created
- - If parameters are illegal - allow to user to fix their mistake by providing user-friendly error description
+3.**The Reflection Engine**
+- `GeometryValidator`: Processing custom metadata at runtime.
+- Universal Handling: Leveraging `java.lang.Number` for numeric types.
+- Fail-Safe API: Wrapping Reflection overhead into `RuntimeException`.
+- 
+4.**The Road to Spring**
+- Integration: Plugging the engine into the `ShapeBuilder` lifecycle.
+- Industry Standards: Bridging the gap to **Spring Boot & JSR-380**.

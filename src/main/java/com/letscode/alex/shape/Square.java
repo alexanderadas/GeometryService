@@ -1,25 +1,15 @@
 package com.letscode.alex.shape;
 
+import com.letscode.alex.annotation.PositiveDimension;
+
 public class Square extends PlanarShape {
 
-    private Square(int side) {
+    public Square(int side) {
         super(side, side, ShapeType.SQUARE);
     }
 
+    @PositiveDimension("Side")
     public int getSide() {
         return super.getDim1();
-    }
-
-    public static class SquareBuilder extends ShaperBuilder {
-
-        public SquareBuilder side(int side) {
-            super.dim1(side);
-            return this;
-        }
-
-        @Override
-        public PlanarShape build() {
-            return new Square(super.getDim1());
-        }
     }
 }

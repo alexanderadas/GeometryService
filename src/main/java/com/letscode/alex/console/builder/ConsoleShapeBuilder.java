@@ -1,35 +1,46 @@
 package com.letscode.alex.console.builder;
 
+import com.letscode.alex.annotation.GeometryValidator;
 import com.letscode.alex.exception.IllegalDimensionException;
-import com.letscode.alex.shape.PlanarShape;
+import com.letscode.alex.shape.*;
 
 import java.util.Scanner;
 
-public abstract class ConsoleShapeBuilder {
-    protected final Scanner scanner;
+public class ConsoleShapeBuilder {
+    private final Scanner scanner;
+    private final GeometryValidator geometryValidator;
+    private final ShapeType shapeType;
 
-    protected ConsoleShapeBuilder(Scanner scanner) {
+    public ConsoleShapeBuilder(Scanner scanner, GeometryValidator geometryValidator, ShapeType shapeType) {
         this.scanner = scanner;
+        this.geometryValidator = geometryValidator;
+        this.shapeType = shapeType;
     }
 
-    protected abstract PlanarShape.ShaperBuilder initBuilder();
+    private  PlanarShape createShape() {
+        return switch (shapeType) {
+            case CIRCLE -> new Circle(readDimension("Radius"));
+            case SQUARE -> new Square(readDimension("Side"));
+            case RECTANGLE ->  new Rectangle(readDimension("Width"), readDimension("Height"));
+        };
+    }
 
     public PlanarShape build() {
-        PlanarShape.ShaperBuilder builder = null;
+        PlanarShape shape = null;
         boolean init = false;
         while (!init) {
             try {
-                builder = initBuilder();
-                init = true;
-            } catch (IllegalDimensionException e) {
+                shape = createShape();
+                init = geometryValidator.validate(shape);
+            } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
         }
-        return builder != null ? builder.build() : null;
+        return shape;
     }
 
-    protected int readShapeDimension(String prompt) {
-        System.out.print(prompt);
+    protected int readDimension(String prompt) {
+        System.out.printf("Choose %s:", prompt);
         String input = scanner.nextLine();
         try {
             return Integer.parseInt(input);

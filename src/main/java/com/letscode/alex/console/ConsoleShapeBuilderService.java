@@ -1,9 +1,7 @@
 package com.letscode.alex.console;
 
-import com.letscode.alex.console.builder.ConsoleCircleBuilder;
-import com.letscode.alex.console.builder.ConsoleRectangleBuilder;
+import com.letscode.alex.annotation.GeometryValidator;
 import com.letscode.alex.console.builder.ConsoleShapeBuilder;
-import com.letscode.alex.console.builder.ConsoleSquareBuilder;
 import com.letscode.alex.exception.WrongShapeException;
 import com.letscode.alex.shape.PlanarShape;
 import com.letscode.alex.shape.ShapeType;
@@ -13,25 +11,19 @@ import java.util.Scanner;
 
 public class ConsoleShapeBuilderService {
     private final Scanner scanner;
+    private final GeometryValidator geometryValidator;
     private final List<String> availableShapes;
 
-    public ConsoleShapeBuilderService(Scanner scanner, List<String> availableShapes) {
+    public ConsoleShapeBuilderService(Scanner scanner, GeometryValidator geometryValidator, List<String> availableShapes) {
         this.scanner = scanner;
+        this.geometryValidator = geometryValidator;
         this.availableShapes = availableShapes;
     }
 
     public PlanarShape buildShape() {
         ShapeType shapeType = readShape();
-        ConsoleShapeBuilder builder = getBuilder(shapeType);
+        ConsoleShapeBuilder builder = new ConsoleShapeBuilder(scanner, geometryValidator, shapeType);
         return builder.build();
-    }
-
-    private ConsoleShapeBuilder getBuilder(ShapeType shapeType) {
-        return switch (shapeType) {
-            case CIRCLE -> new ConsoleCircleBuilder(scanner);
-            case SQUARE -> new ConsoleSquareBuilder(scanner);
-            case RECTANGLE -> new ConsoleRectangleBuilder(scanner);
-        };
     }
 
     private ShapeType readShape() {

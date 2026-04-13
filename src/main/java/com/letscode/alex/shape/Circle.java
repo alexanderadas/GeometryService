@@ -1,21 +1,13 @@
 package com.letscode.alex.shape;
 
+import com.letscode.alex.annotation.PositiveDimension;
+
 public class Circle extends PlanarShape {
-    private Circle(int radius) {
+    public Circle(int radius) {
         super(radius, radius, ShapeType.CIRCLE);
     }
 
-    public static class CircleBuilder extends ShaperBuilder {
-        @Override
-        public PlanarShape build() {
-            return new Circle(super.getDim1());
-        }
-        public CircleBuilder radius(int radius) {
-            super.dim1(radius);
-            return this;
-        }
-    }
-
+    @PositiveDimension("Radius")
     public int getRadius() {
         return super.getDim1();
     }

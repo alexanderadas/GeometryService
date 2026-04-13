@@ -1,34 +1,20 @@
 package com.letscode.alex.shape;
 
+import com.letscode.alex.annotation.PositiveDimension;
+
 public class Rectangle extends PlanarShape {
-    private Rectangle(int width, int height) {
+    public Rectangle(int width, int height) {
         super(width, height, ShapeType.RECTANGLE);
     }
 
+    @PositiveDimension("Width")
     public int getWidth() {
         return  super.getDim1();
     }
 
+    @PositiveDimension("Height")
     public int getHeight() {
         return super.getDim2();
-    }
-
-    public static class RectangleBuilder extends ShaperBuilder {
-
-        public RectangleBuilder width(int width) {
-            super.dim1(width);
-            return this;
-        }
-
-        public  RectangleBuilder height(int height) {
-            super.dim2(height);
-            return this;
-        }
-
-        @Override
-        public PlanarShape build() {
-            return new Rectangle(super.getDim1(), super.getDim2());
-        }
     }
 
 }
