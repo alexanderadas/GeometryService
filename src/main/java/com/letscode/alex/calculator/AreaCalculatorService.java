@@ -3,7 +3,9 @@ package com.letscode.alex.calculator;
 import com.letscode.alex.exception.WrongShapeException;
 import com.letscode.alex.shape.PlanarShape;
 import com.letscode.alex.shape.ShapeType;
+import org.springframework.stereotype.Service;
 
+@Service
 public class AreaCalculatorService {
 
     private AreaCalculator getCalculator(PlanarShape planarShape) {

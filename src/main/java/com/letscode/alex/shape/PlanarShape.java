@@ -7,13 +7,17 @@ import java.time.LocalDate;
 @ValidatingShape
 public abstract class PlanarShape {
     private final LocalDate createdDate;
-    private final int dim1;
-    private final int dim2;
+    protected int dim1;
+    protected int dim2;
     private final ShapeType shapeType;
 
-    protected PlanarShape(int dim1, int dim2, ShapeType shapeType) {
+    protected PlanarShape(ShapeType shapeType) {
         this.shapeType = shapeType;
-        createdDate = LocalDate.now();
+        this.createdDate = LocalDate.now();
+    }
+
+    protected PlanarShape(int dim1, int dim2, ShapeType shapeType) {
+        this(shapeType);
         this.dim1 = dim1;
         this.dim2 = dim2;
     }
